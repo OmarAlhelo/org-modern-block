@@ -35,6 +35,10 @@ The glyphs are set by `org-modern-block-begin`, `org-modern-block-guide` and
 `org-modern-block-end` (default `"╭ "`, `"│ "`, `"╰ "`), and styled with the
 `org-modern-block-line` face.
 
+When point is on a block's `#+begin`/`#+end` line, that line's bracket is
+hidden so you see the raw text; set `org-modern-block-reveal` to nil to
+disable this.
+
 ## License
 
 GPL-3.0-or-later (derived from org-modern-indent, © J.D. Smith).

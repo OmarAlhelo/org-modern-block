@@ -68,6 +68,10 @@
   "String drawn at the start of a block's #+END line."
   :type 'string)
 
+(defcustom org-modern-block-reveal t
+  "Non-nil means hide the bracket on the #+BEGIN/#+END line at point."
+  :type 'boolean)
+
 (defvar org-modern-block--begin-re
   "\\([ \t]*\\)\\(#\\+\\)\\(?:begin\\|BEGIN\\)_\\S-")
 
@@ -147,6 +151,10 @@ partially overlaps the region."
              (setq finished t))))))))
 
 ;;;; Drawing
+(defvar-local org-modern-block--revealed nil
+  "Marker at the #+BEGIN/#+END line drawn without its bracket.
+See `org-modern-block-reveal'.")
+
 (defun org-modern-block--put (beg end prop value)
   "Set our alias of PROP to VALUE from BEG to END."
   (put-text-property beg (min end (point-max))
@@ -167,6 +175,8 @@ that many leading spaces, otherwise it is added as a line prefix."
          (guide (org-modern-block--prefix org-modern-block-guide indent)))
     (org-modern-block--put bol next 'wrap-prefix guide)
     (cond
+     ((and org-modern-block--revealed   ; leave the revealed line bare
+           (eql bol (marker-position org-modern-block--revealed))))
      ((= indent 0)
       (org-modern-block--put bol next 'line-prefix glyph))
      ((>= (current-indentation) indent)
@@ -246,6 +256,30 @@ Added to `jit-lock-after-change-extend-region-functions'."
     (set-marker (cdr damaged) nil)
     (setq org-modern-block--damaged nil)))
 
+;;;; Revealing the line at point
+(defun org-modern-block--edge-line-p ()
+  "Return non-nil if point is on the #+BEGIN or #+END line of a block."
+  (save-excursion
+    (beginning-of-line)
+    (and (let ((case-fold-search t))
+           (looking-at-p "[ \t]*#\\+\\(?:begin\\|end\\)_"))
+         (org-modern-block--block-at-point))))
+
+(defun org-modern-block--reveal ()
+  "Hide the bracket on the block header/footer line at point.
+Restores the bracket on the previously revealed line, if point left it.
+Added to `post-command-hook'."
+  (with-demoted-errors "org-modern-block: %S"
+    (let ((old (marker-position org-modern-block--revealed))
+          (new (and org-modern-block-reveal
+                    (org-modern-block--edge-line-p)
+                    (pos-bol))))
+      (unless (eql old new)
+        (set-marker org-modern-block--revealed new)
+        (dolist (bol (list old new))
+          (when bol
+            (org-modern-block--fontify bol (org-modern-block--lbp bol 2))))))))
+
 ;;;; Mode
 ;;;###autoload
 (define-minor-mode org-modern-block-mode
@@ -265,12 +299,16 @@ Added to `jit-lock-after-change-extend-region-functions'."
                   #'org-modern-block--before-change nil t)
         (add-hook 'jit-lock-after-change-extend-region-functions
                   #'org-modern-block--extend-region nil t)
+        (setq org-modern-block--revealed (make-marker))
+        (add-hook 'post-command-hook #'org-modern-block--reveal nil t)
         (jit-lock-register #'org-modern-block--fontify))
     (jit-lock-unregister #'org-modern-block--fontify)
     (remove-hook 'before-change-functions
                  #'org-modern-block--before-change t)
     (remove-hook 'jit-lock-after-change-extend-region-functions
                  #'org-modern-block--extend-region t)
+    (remove-hook 'post-command-hook #'org-modern-block--reveal t)
+    (setq org-modern-block--revealed nil)
     (kill-local-variable 'char-property-alias-alist)))
 
 (provide 'org-modern-block)
