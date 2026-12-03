@@ -25,9 +25,9 @@
 
 ;; Draws org-modern style brackets along the left edge of Org blocks:
 ;;
-;;   ╭ #+begin_src emacs-lisp
-;;   │   (message "hi")
-;;   ╰ #+end_src
+;;    ╭#+begin_src emacs-lisp
+;;    │  (message "hi")
+;;    ╰#+end_src
 ;;
 ;; This is the block formatter of org-modern-indent
 ;; (https://github.com/jdtsmith/org-modern-indent), extracted on its
@@ -56,15 +56,15 @@
   '((t (:inherit org-meta-line :weight light)))
   "Face for the block brackets.")
 
-(defcustom org-modern-block-begin "╭ "
+(defcustom org-modern-block-begin "╭"
   "String drawn at the start of a block's #+BEGIN line."
   :type 'string)
 
-(defcustom org-modern-block-guide "│ "
+(defcustom org-modern-block-guide "│"
   "String drawn at the start of each line in a block's body."
   :type 'string)
 
-(defcustom org-modern-block-end "╰ "
+(defcustom org-modern-block-end "╰"
   "String drawn at the start of a block's #+END line."
   :type 'string)
 

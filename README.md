@@ -4,9 +4,9 @@ Draws org-modern style brackets along the left edge of Org blocks:
 
 ```
 * Heading
-  ╭ #+begin_src emacs-lisp
-  │   (message "hi")
-  ╰ #+end_src
+ ╭#+begin_src emacs-lisp
+ │  (message "hi")
+ ╰#+end_src
 ```
 
 This is the block formatter from
@@ -32,7 +32,7 @@ Its properties are stored under private names and aliased via
 ```
 
 The glyphs are set by `org-modern-block-begin`, `org-modern-block-guide` and
-`org-modern-block-end` (default `"╭ "`, `"│ "`, `"╰ "`), and styled with the
+`org-modern-block-end` (default `"╭"`, `"│"`, `"╰"`), and styled with the
 `org-modern-block-line` face.
 
 When point is on a block's `#+begin`/`#+end` line, that line's bracket is
