@@ -34,6 +34,8 @@ Its properties are stored under private names and aliased via
 The glyphs are set by `org-modern-block-begin`, `org-modern-block-guide` and
 `org-modern-block-end` (default `"╭"`, `"│"`, `"╰"`), and styled with the
 `org-modern-block-line` face.
+A folded block's `#+begin` line gets `org-modern-block-folded` (default `"▸"`)
+instead.
 
 When point is on a block's `#+begin`/`#+end` line, that line's bracket is
 hidden so you see the raw text; set `org-modern-block-reveal` to nil to

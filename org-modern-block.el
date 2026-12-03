@@ -41,6 +41,7 @@
 
 (require 'org-element)
 (require 'org-macs)
+(require 'org-fold)
 (eval-when-compile (require 'cl-lib))
 
 (defvar jit-lock-start)
@@ -66,6 +67,10 @@
 
 (defcustom org-modern-block-end "╰"
   "String drawn at the start of a block's #+END line."
+  :type 'string)
+
+(defcustom org-modern-block-folded "▸"
+  "String drawn at the start of a folded block's #+BEGIN line."
   :type 'string)
 
 (defcustom org-modern-block-reveal t
@@ -192,8 +197,13 @@ that many leading spaces, otherwise it is added as a line prefix."
 BEG and END are on the block's #+BEGIN and #+END lines, respectively."
   (save-excursion
     (goto-char beg)
+    ;; Org flushes font-lock at the #+BEGIN line when (un)folding a
+    ;; block, so we get redrawn whenever this changes.
     (let* ((indent (current-indentation))
-           (begin (org-modern-block--prefix org-modern-block-begin indent))
+           (folded (org-fold-folded-p (pos-eol) 'block))
+           (begin (org-modern-block--prefix
+                   (if folded org-modern-block-folded org-modern-block-begin)
+                   indent))
            (end-prefix (org-modern-block--prefix org-modern-block-end indent))
            (beg-bol (pos-bol))
            (end-bol (org-modern-block--lbp end)))
