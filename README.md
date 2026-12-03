@@ -28,14 +28,12 @@ Its properties are stored under private names and aliased via
 ```elisp
 (use-package org-modern-block
   :straight (:local-repo "~/Repos/org-modern-block")
-  :hook (org-mode . org-modern-block-mode)
-  :custom
-  (org-modern-block-begin "╭ ")
-  (org-modern-block-guide "│ ")
-  (org-modern-block-end   "╰ "))
+  :hook (org-mode . org-modern-block-mode))
 ```
 
-Customize the glyphs' look with the `org-modern-block-line` face.
+The glyphs are set by `org-modern-block-begin`, `org-modern-block-guide` and
+`org-modern-block-end` (default `"╭ "`, `"│ "`, `"╰ "`), and styled with the
+`org-modern-block-line` face.
 
 ## License
 
