@@ -4,16 +4,7 @@ Bracket-style borders for Org blocks, in the style of
 [org-modern](https://github.com/minad/org-modern), without the rest of
 org-modern and without `org-indent-mode`.
 
-```
-* Heading
- ╭#+begin_src emacs-lisp
- │  (message "hi")
- │
- │  (message "bye")
- ╰#+end_src
-
- •#+begin_src emacs-lisp…        ← a folded block
-```
+![A source block under an Org heading, with ╭ │ ╰ brackets along its left edge](screenshot.png)
 
 ## What it does
 
