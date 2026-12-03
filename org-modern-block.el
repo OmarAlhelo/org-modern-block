@@ -69,7 +69,7 @@
   "String drawn at the start of a block's #+END line."
   :type 'string)
 
-(defcustom org-modern-block-folded "▸"
+(defcustom org-modern-block-folded "•"
   "String drawn at the start of a folded block's #+BEGIN line."
   :type 'string)
 
