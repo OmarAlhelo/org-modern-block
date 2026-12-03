@@ -159,9 +159,7 @@ hidden or shown.
 
 ## Development note
 
-This package was developed with the help of an AI coding assistant (Claude, by
-Anthropic). The assistant extracted the relevant code from org-modern-indent,
-adapted it, and implemented the new features under the author's direction.
+This package was developed with the help of an AI coding assistant.
 
 ## Credits and license
 
