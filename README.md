@@ -1,4 +1,4 @@
-# org-block-brackets
+# org-modern-block
 
 Draws org-modern style brackets along the left edge of Org blocks:
 
@@ -26,16 +26,16 @@ Its properties are stored under private names and aliased via
 ## Usage
 
 ```elisp
-(use-package org-block-brackets
-  :straight (:local-repo "~/Repos/org-block-brackets")
-  :hook (org-mode . org-block-brackets-mode)
+(use-package org-modern-block
+  :straight (:local-repo "~/Repos/org-modern-block")
+  :hook (org-mode . org-modern-block-mode)
   :custom
-  (org-block-brackets-begin "╭ ")
-  (org-block-brackets-guide "│ ")
-  (org-block-brackets-end   "╰ "))
+  (org-modern-block-begin "╭ ")
+  (org-modern-block-guide "│ ")
+  (org-modern-block-end   "╰ "))
 ```
 
-Customize the glyphs' look with the `org-block-brackets-line` face.
+Customize the glyphs' look with the `org-modern-block-line` face.
 
 ## License
 
