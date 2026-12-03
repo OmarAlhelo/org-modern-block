@@ -4,6 +4,7 @@
 ;; Copyright (C) 2026  Omar Alhelou
 
 ;; Author: Omar Alhelou
+;; Homepage: https://github.com/OmarAlhelo/org-modern-block
 ;; Package-Requires: ((emacs "29.1") (org "9.6"))
 ;; Version: 0.1.0
 ;; Keywords: convenience, outlines
